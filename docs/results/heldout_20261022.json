@@ -1,0 +1,189 @@
+{
+  "final_progress": {
+    "state": "complete",
+    "updated_at": "2026-10-23T00:30:59.777849+00:00",
+    "completed": 940,
+    "total": 940,
+    "cost_usd": 114.2202675
+  },
+  "robomme": {
+    "gpt6/contact-sheet": {
+      "successes": 147,
+      "episodes": 160,
+      "tokens_in": 1913545,
+      "tokens_out": 49336,
+      "reasoning_tokens_reported": 25553,
+      "recorded_responses": 680,
+      "cost_usd": 24.3584
+    },
+    "gpt6/none": {
+      "successes": 122,
+      "episodes": 160,
+      "tokens_in": 832032,
+      "tokens_out": 53157,
+      "reasoning_tokens_reported": 32741,
+      "recorded_responses": 592,
+      "cost_usd": 11.861700000000006
+    },
+    "opus55/contact-sheet": {
+      "successes": 134,
+      "episodes": 160,
+      "tokens_in": 2182994,
+      "tokens_out": 179559,
+      "reasoning_tokens_reported": 141947,
+      "recorded_responses": 661,
+      "cost_usd": 12.322899999999995
+    },
+    "opus55/none": {
+      "successes": 111,
+      "episodes": 160,
+      "tokens_in": 1088390,
+      "tokens_out": 152345,
+      "reasoning_tokens_reported": 115479,
+      "recorded_responses": 628,
+      "cost_usd": 7.4005
+    }
+  },
+  "rmbench": {
+    "symbolic_visual_memory": {
+      "successes": 97,
+      "episodes": 100,
+      "model_calls": 845,
+      "tokens_in": 1410868,
+      "tokens_out": 60539,
+      "cost_usd": 20.4784225
+    },
+    "symbolic_memory": {
+      "successes": 95,
+      "episodes": 100,
+      "model_calls": 953,
+      "tokens_in": 1253929,
+      "tokens_out": 70478,
+      "cost_usd": 18.901725
+    },
+    "no_memory": {
+      "successes": 0,
+      "episodes": 100,
+      "model_calls": 1110,
+      "tokens_in": 1076529,
+      "tokens_out": 161226,
+      "cost_usd": 18.89662
+    }
+  },
+  "quarantined_saved_api_responses": {
+    "responses": 12,
+    "cost_usd": 0.2165175,
+    "scope": "Actual ArtifactModel response files only; do not sum cached response cost in trace events"
+  },
+  "rmbench_actual_seed_mismatches": [
+    {
+      "task": "battery_try",
+      "seed_index": 12,
+      "conditions": {
+        "symbolic_visual_memory": {
+          "evaluated_seed": 1300002,
+          "success": true
+        },
+        "symbolic_memory": {
+          "evaluated_seed": 1300000,
+          "success": false
+        },
+        "no_memory": {
+          "evaluated_seed": 1300000,
+          "success": false
+        }
+      }
+    },
+    {
+      "task": "observe_and_pickup",
+      "seed_index": 17,
+      "conditions": {
+        "symbolic_visual_memory": {
+          "evaluated_seed": 1800001,
+          "success": true
+        },
+        "symbolic_memory": {
+          "evaluated_seed": 1800000,
+          "success": true
+        },
+        "no_memory": {
+          "evaluated_seed": 1800001,
+          "success": false
+        }
+      }
+    },
+    {
+      "task": "swap_T",
+      "seed_index": 18,
+      "conditions": {
+        "symbolic_visual_memory": {
+          "evaluated_seed": 1900000,
+          "success": true
+        },
+        "symbolic_memory": {
+          "evaluated_seed": 1900001,
+          "success": true
+        },
+        "no_memory": {
+          "evaluated_seed": 1900002,
+          "success": false
+        }
+      }
+    }
+  ],
+  "rmbench_common_matched_subset": {
+    "symbolic_visual_memory": {
+      "successes": 94,
+      "episodes": 97
+    },
+    "symbolic_memory": {
+      "successes": 93,
+      "episodes": 97
+    },
+    "no_memory": {
+      "successes": 0,
+      "episodes": 97
+    }
+  },
+  "schema_version": 1,
+  "scope": "Historical frozen held-out-instance evaluation, October 22–23, 2026; not rerun during release cleanup",
+  "provenance": {
+    "robomme_harness_commit": "1c50315f67aa95c643ab68291c41293783859075",
+    "robomme_method_commit": "4ec466b38e8478b239f2a2747749e4db595a0368",
+    "rmbench_harness_commit": "2dacd0dfc58577e6abe0769a2575e8f1028cf141",
+    "rmbench_vendor_commit": "7d1cdfc7661c273a7a5c5f6126e2d1a7f0a3f4b7",
+    "xpolicylab_vendor_commit": "fa431ecd893ee706883e64fe5fe1464ec8cd928d",
+    "robomme_notes_sha256": "9282856b7abbff9ed8cec3bf5d9f382d9db06ef048d57f98f1d7240690193b07"
+  },
+  "protocol": {
+    "robomme_episode_indices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "rmbench_seed_indices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "rmbench_embodiment": "aloha_agilex",
+    "robomme_none_scope": "Removes past control images only; retains demonstration, text action history and full task notes",
+    "rmbench_no_memory_scope": "No historical events or images in model input; current observation and controller state remain",
+    "rmbench_pairing": "100 nominal indices; three actual scene mismatches; 97-scene post-hoc sensitivity subset",
+    "cost_scope": "Final episode aggregates plus separately reported quarantined actual response files; not a reconciled invoice"
+  }
+}

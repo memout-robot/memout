@@ -1,0 +1,29 @@
+# Track B: closed-loop task success. Main result.
+defaults: base.yaml
+track: closed_loop
+
+env:
+  name: robomemarena
+  # Blank means auto-detect; ROBOMEMARENA_REPO_ROOT and
+  # ROBOMEMARENA_DATA_ROOT are the portable overrides.
+  repo_root: ""
+  data_root: ""
+  tasks: [1-26]
+  num_trials_per_task: 50
+  seed: 100
+
+policy:
+  vla_ckpt: ""         # TODO
+  vla_config: pi05_robomemarena
+  openpi_root: ""      # TODO: defaults to the bundled third_party/openpi_minimal
+
+planner:
+  async: true
+  plan_every: 20       # control steps
+  # No multi-turn tool use on the inline path; see DESIGN 5.1
+
+memory:
+  name: keyframe_pile  # start by replicating the reference as the comparison point
+  kwargs:
+    k_max: 0
+    window: 5

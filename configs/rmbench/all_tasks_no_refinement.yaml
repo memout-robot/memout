@@ -1,0 +1,86 @@
+name: rmbench_franka_all_tasks_no_refinement
+policy_name: AgenticRoboMem
+protocol: ws
+host: localhost
+port: 6000
+
+agentic_robo_mem_root: null
+runtime_factory: robomem.integrations.rmbench_bootstrap:build_runtime
+run_root: null
+
+tasks:
+  - battery_try
+  - blocks_ranking_try
+  - cover_blocks
+  - observe_and_pickup
+  - place_block_mat
+  - press_button
+  - put_back_block
+  - rearrange_blocks
+  - swap_T
+  - swap_blocks
+task: observe_and_pickup
+task_name: observe_and_pickup
+seeds: [0]
+repetitions: 3
+memory_mode: symbolic_visual_memory
+embodiment: franka
+env_cfg_type: franka
+action_type: ee
+task_config_source: configs/rmbench/franka_demo_clean.yaml
+instruction_type: seen
+# RMBench's demonstration policy cannot reliably synthesize Franka grasp poses
+# for these originally ALOHA-oriented tasks.  It runs before the evaluated
+# policy and rejected all 20 place_block_mat seeds, so use the benchmark's
+# native task success predicate without gating episodes on that unrelated
+# oracle trajectory.
+expert_check: false
+frequency: 30
+timeout_s: 1200
+eval_batch: true
+num_workers: 1
+max_seed_attempts: 20
+server_start_timeout_s: 60
+
+max_chunk_steps: 8
+max_phase_replans: 12
+max_cartesian_step_m: 0.04
+close_settle_steps: 40
+pregrasp_clearance_m: 0.10
+approach_clearance_m: 0.00
+tool_contact_offset_m: 0.125
+top_down_tilt_rad: 0.10
+lift_distance_m: 0.10
+attachment_tolerance_m: 0.08
+minimum_lift_progress_m: 0.01
+place_containment_tolerance_m: 0.005
+reference_ambiguity_margin_m: 0.00
+
+# Variant B of the single-attempt design: everything as in all_tasks.yaml
+# except that the wrist RGB-D refinement gate is off.  Measured corrections
+# were sub-centimetre while the gate itself produced 15-22% of grasp/place
+# failures (docs/superpowers/specs/2026-10-09-rmbench-single-attempt-protocol-design.md).
+grasp_refinement:
+  mode: disabled
+
+budget:
+  max_model_calls: 24
+  max_tokens: 72000
+  max_cost_usd: 10.0
+  max_latency_s: 1200.0
+
+model:
+  backend: api
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-6-astra
+  key_env: OPEN_ROUTER_KEY
+  reasoning:
+    enabled: true
+  max_tokens: 3000
+
+perception:
+  detector_model: IDEA-Research/grounding-dino-tiny
+  segmenter_model: facebook/sam2.1-hiera-small
+  device: cuda
+  box_threshold: 0.15

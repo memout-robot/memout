@@ -1,0 +1,99 @@
+name: rmbench_franka_all_tasks_point
+policy_name: AgenticRoboMem
+protocol: ws
+host: localhost
+port: 6000
+
+agentic_robo_mem_root: null
+runtime_factory: robomem.integrations.rmbench_bootstrap:build_runtime
+run_root: null
+
+tasks:
+  - battery_try
+  - blocks_ranking_try
+  - cover_blocks
+  - observe_and_pickup
+  - place_block_mat
+  - press_button
+  - put_back_block
+  - rearrange_blocks
+  - swap_T
+  - swap_blocks
+task: observe_and_pickup
+task_name: observe_and_pickup
+seeds: [0]
+repetitions: 3
+memory_mode: symbolic_visual_memory
+embodiment: franka
+env_cfg_type: franka
+action_type: ee
+task_config_source: configs/rmbench/franka_demo_clean.yaml
+instruction_type: seen
+# RMBench's demonstration policy cannot reliably synthesize Franka grasp poses
+# for these originally ALOHA-oriented tasks.  It runs before the evaluated
+# policy and rejected all 20 place_block_mat seeds, so use the benchmark's
+# native task success predicate without gating episodes on that unrelated
+# oracle trajectory.
+expert_check: false
+frequency: 30
+timeout_s: 1200
+eval_batch: true
+num_workers: 1
+max_seed_attempts: 20
+server_start_timeout_s: 60
+
+max_chunk_steps: 8
+max_phase_replans: 12
+max_cartesian_step_m: 0.04
+close_settle_steps: 40
+pregrasp_clearance_m: 0.10
+approach_clearance_m: 0.00
+tool_contact_offset_m: 0.125
+top_down_tilt_rad: 0.10
+lift_distance_m: 0.10
+attachment_tolerance_m: 0.08
+minimum_lift_progress_m: 0.01
+place_containment_tolerance_m: 0.005
+reference_ambiguity_margin_m: 0.00
+
+# Variant C of the single-attempt design.  The model is a high-level planner
+# with memory: one call per decision, output {skill, point, record}.  Semantic
+# failures end the episode; execution failures are re-run by the harness.
+# (The top-level `protocol: ws` key above is XPolicyLab's wire protocol.)
+decision_protocol:
+  single_attempt: true
+  execution_retries: 2
+  target_spec: point
+  arm_selection: harness
+
+grasp_refinement:
+  mode: disabled
+
+# Only the frames that exist, head view only, one short line per event.
+memory:
+  sheet_layout: adaptive
+  sheet_max_width: 1536
+  text_style: compact
+
+# max_model_calls is derived per task as plan_length + 2 when omitted; the
+# remaining limits stay as a safety net.
+budget:
+  max_tokens: 72000
+  max_cost_usd: 5.0
+  max_latency_s: 1200.0
+
+model:
+  backend: api
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-6-astra
+  key_env: OPEN_ROUTER_KEY
+  reasoning:
+    enabled: true
+  max_tokens: 3000
+
+perception:
+  # Point-prompted SAM2 only; no text detector is loaded.
+  detector_model: null
+  segmenter_model: facebook/sam2.1-hiera-small
+  device: cuda

@@ -1,0 +1,18 @@
+{
+  "BinFill": null,
+  "ButtonUnmask": null,
+  "ButtonUnmaskSwap": null,
+  "InsertPeg": "RoboMME defines the left/right insertion side in the robot/world frame, not from the viewer's perspective. In the fixed front-camera image, an insertion from world-left approaches the box from the IMAGE RIGHT, and an insertion from world-right approaches from the IMAGE LEFT.",
+  "MoveCube": null,
+  "PatternLock": "All direction labels use the robot/world frame. In the fixed front-camera image, IMAGE DOWN means world-forward, IMAGE UP means world-backward, IMAGE RIGHT means world-left, and IMAGE LEFT means world-right; diagonal moves combine those two axis mappings.",
+  "PickHighlight": null,
+  "PickXtimes": null,
+  "RouteStick": "RoboMME defines a target's left/right side in the robot/world frame relative to the previous target, not from the viewer's perspective. In the fixed front-camera image, moving toward IMAGE LEFT is called right, and moving toward IMAGE RIGHT is called left. Apply this translation to the side word only; preserve clockwise versus counterclockwise from each demonstrated arc.",
+  "StopCube": null,
+  "SwingXtimes": "RoboMME defines left and right in the robot/world frame, not from the viewer's perspective. In the fixed front-camera image, the world-right target appears on the IMAGE LEFT, and the world-left target appears on the IMAGE RIGHT.",
+  "VideoPlaceButton": null,
+  "VideoPlaceOrder": null,
+  "VideoRepick": null,
+  "VideoUnmask": null,
+  "VideoUnmaskSwap": null
+}

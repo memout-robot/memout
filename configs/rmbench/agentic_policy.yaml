@@ -1,0 +1,87 @@
+name: rmbench_franka_observe_pickup
+policy_name: AgenticRoboMem
+protocol: ws
+host: localhost
+port: 6000
+
+# The policy server accepts either this key or AGENTIC_ROBO_MEM_ROOT.
+agentic_robo_mem_root: null
+runtime_factory: robomem.integrations.rmbench_bootstrap:build_runtime
+run_root: null
+
+# Backward-compatible single-task launcher. Use all_tasks.yaml with
+# run_rmbench_sweep.py for supervised repeated evaluation.
+task: observe_and_pickup
+task_name: observe_and_pickup
+seeds: [0]
+memory_mode: symbolic_visual_memory
+embodiment: franka
+env_cfg_type: franka
+action_type: ee
+task_config_source: configs/rmbench/franka_demo_clean.yaml
+instruction_type: seen
+expert_check: true
+frequency: 30
+timeout_s: 1200
+
+# Public-observation Franka execution parameters. These remain benchmark-level
+# embodiment settings rather than task-specific waypoints.
+max_chunk_steps: 8
+max_phase_replans: 12
+max_cartesian_step_m: 0.04
+close_settle_steps: 40
+pregrasp_clearance_m: 0.10
+approach_clearance_m: 0.00
+tool_contact_offset_m: 0.125
+top_down_tilt_rad: 0.10
+lift_distance_m: 0.10
+attachment_tolerance_m: 0.08
+minimum_lift_progress_m: 0.01
+place_containment_tolerance_m: 0.005
+reference_ambiguity_margin_m: 0.00
+
+# RMBench-only opt-in. RoboMME does not read this configuration namespace.
+grasp_refinement:
+  mode: wrist_rgbd
+  max_translation_m: 0.03
+  max_yaw_delta_deg: 15.0
+  active_wrist_only: true
+  roi_padding_px: 8
+  max_roi_fraction: 0.75
+  max_precontact_roi_fraction: 0.95
+  metric_gate_margin_m: 0.01
+  alignment_tolerance_px: 12.0
+  max_alignment_translation_m: 0.10
+  alignment_target_x_fraction: 0.4
+  alignment_target_y_fraction: 0.5
+  min_depth_points: 3
+  max_mask_fraction: 0.85
+  max_uncertainty_m: 0.08
+  max_support_spill_fraction: 0.90
+
+# Cumulative per-episode provider limits, checked before every model call.
+budget:
+  max_model_calls: 12
+  max_tokens: 36000
+  max_cost_usd: 5.0
+  max_latency_s: 600.0
+
+model:
+  backend: api
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-6-astra
+  key_env: OPEN_ROUTER_KEY
+  reasoning:
+    enabled: true
+  max_tokens: 3000
+
+perception:
+  detector_model: IDEA-Research/grounding-dino-tiny
+  segmenter_model: facebook/sam2.1-hiera-small
+  device: cuda
+  # Small, visually similar RMBench instances can score below Grounding DINO's
+  # generic 0.35 default.  Keep proposals here and let the policy's semantic
+  # appearance/region hint disambiguate them instead of silently choosing the
+  # highest-scoring (and potentially wrong) same-category instance.
+  box_threshold: 0.15

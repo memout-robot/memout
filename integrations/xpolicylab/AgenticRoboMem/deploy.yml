@@ -1,0 +1,16 @@
+policy_name: AgenticRoboMem
+protocol: ws
+host: localhost
+port: 6000
+
+# Set this key or export AGENTIC_ROBO_MEM_ROOT. Never commit a machine path.
+agentic_robo_mem_root: null
+runtime_factory: robomem.integrations.rmbench_bootstrap:build_runtime
+resume_episode: false
+
+bench_name: RMBench
+task_name: observe_and_pickup
+env_cfg_type: null
+action_type: ee
+seed: 0
+eval_batch: false

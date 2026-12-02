@@ -1,0 +1,22 @@
+# Shared config. Many values are intentionally blank until the pipeline is wired up.
+
+run_dir: runs/${now}
+
+model:
+  backend: dummy       # dummy | vllm | api
+  base_url: ""         # vLLM server, or the hosted endpoint for backend: api
+  model: ""            # model id
+  key_env: ROBOMEM_API_KEY   # the NAME of the variable holding the key, never the key
+
+cache:
+  root: ""             # TODO: put this on netscratch, not home (home quota will blow up)
+  enabled: true
+
+budget:
+  max_steps: 8         # agent loop turns (offline QA)
+  max_tokens: null
+  max_cost_usd: null
+  max_latency_s: null  # hard cap for the closed-loop inline path; TODO: fill in after measuring
+
+trace:
+  enabled: true
